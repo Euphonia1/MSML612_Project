@@ -8,13 +8,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .config import POSITION, PROJECTIONS_CSV
+from .config import PROJECTIONS_CSV
 
 # FantasyPros name -> name used in fantasy_data.csv (both after normalization)
 NAME_ALIASES = {
     "gabe davis": "gabriel davis",
     "hollywood brown": "marquise brown",
     "joshua palmer": "josh palmer",
+    "kenny gainwell": "kenneth gainwell",
+    "nyheim miller hines": "nyheim hines",
 }
 
 _SUFFIX_RE = re.compile(r"\b(jr|sr|ii|iii|iv|v)\b")
@@ -38,21 +40,25 @@ def load_fantasypros(path: Path | str = PROJECTIONS_CSV) -> pd.DataFrame:
 def attach_projections(
     meta: pd.DataFrame,
     projections: pd.DataFrame,
-    position: str = POSITION,
     points_col: str = "points_half",
 ) -> pd.Series:
     """Return FantasyPros projected points aligned to ``meta`` rows (NaN where unmatched).
 
     Matching is on normalized name + season. FantasyPros' ``team`` column reflects the
     player's current team rather than the team that season, so it is not used. When a
-    name/season appears at multiple positions, the row at ``position`` wins.
+    name/season appears at several positions (e.g. two different Ryan Griffins), the
+    projection at the row's own position (``meta["Pos"]``) wins.
     """
-    proj = projections.assign(_pos_rank=(projections["pos"] != position).astype(int))
-    proj = (
-        proj.sort_values("_pos_rank")
-        .drop_duplicates(["name_key", "season"], keep="first")
-        [["name_key", "season", points_col]]
+    keys = pd.DataFrame({
+        "row": np.arange(len(meta)),
+        "name_key": meta["Player"].map(normalize_name).to_numpy(),
+        "season": meta["Year"].to_numpy(),
+        "row_pos": meta["Pos"].to_numpy() if "Pos" in meta else None,
+    })
+    cand = keys.merge(
+        projections[["name_key", "season", "pos", points_col]], on=["name_key", "season"], how="inner"
     )
-    keys = pd.DataFrame({"name_key": meta["Player"].map(normalize_name), "season": meta["Year"]})
-    merged = keys.merge(proj, on=["name_key", "season"], how="left", validate="many_to_one")
-    return pd.Series(merged[points_col].to_numpy(dtype=np.float64), index=meta.index, name="FantasyPros")
+    cand["_mismatch"] = (cand["pos"] != cand["row_pos"]).astype(int)
+    best = cand.sort_values(["row", "_mismatch"]).drop_duplicates("row", keep="first").set_index("row")
+    out = best[points_col].reindex(np.arange(len(meta))).to_numpy(dtype=np.float64)
+    return pd.Series(out, index=meta.index, name="FantasyPros")
