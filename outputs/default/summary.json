@@ -1,0 +1,80 @@
+{
+  "device": "cpu",
+  "train_config": {
+    "d_model": 64,
+    "nhead": 4,
+    "num_layers": 2,
+    "dim_feedforward": 128,
+    "dropout": 0.1,
+    "target_mode": "residual",
+    "loss": "huber",
+    "huber_delta": 1.0,
+    "batch_size": 32,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "warmup_epochs": 5,
+    "min_lr_ratio": 0.05,
+    "grad_clip": 1.0,
+    "epochs": 100,
+    "patience": 15,
+    "early_stop_metric": "mae",
+    "seed": 42,
+    "n_seeds": 5,
+    "refit": true
+  },
+  "val_best_epochs": [
+    14,
+    10,
+    11,
+    7,
+    7
+  ],
+  "refit_epochs": 10,
+  "n_sequences": {
+    "train": 1402,
+    "val": 285,
+    "test": 334
+  },
+  "fantasypros_matched": 290,
+  "test_member_mae": [
+    36.622460942960785,
+    33.54732079723638,
+    34.64341322872453,
+    39.24603702261776,
+    33.70122267439694
+  ],
+  "metrics_test_vs_fantasypros": {
+    "Transformer": {
+      "N": 290,
+      "MAE": 36.82842997744166,
+      "RMSE": 46.944715125738774,
+      "Bias": 7.86593468661966,
+      "R2": 0.6056083498431075,
+      "Spearman": 0.7693508261035628
+    },
+    "FantasyPros": {
+      "N": 290,
+      "MAE": 32.173551981901305,
+      "RMSE": 43.47119348139407,
+      "Bias": 12.760241341631987,
+      "R2": 0.6618125997478901,
+      "Spearman": 0.8405670128851412
+    },
+    "3-Season Average": {
+      "N": 290,
+      "MAE": 43.11687383096793,
+      "RMSE": 52.65807303698755,
+      "Bias": 20.498482345095997,
+      "R2": 0.5037686237388348,
+      "Spearman": 0.7497479319455604
+    },
+    "Previous Season": {
+      "N": 290,
+      "MAE": 40.27834520997672,
+      "RMSE": 53.53730330745384,
+      "Bias": 16.003586085500388,
+      "R2": 0.48705915909012754,
+      "Spearman": 0.7620858815730519
+    }
+  }
+}

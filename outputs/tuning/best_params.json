@@ -1,0 +1,13 @@
+{
+  "d_model": 32,
+  "nhead": 4,
+  "num_layers": 2,
+  "dim_feedforward": 64,
+  "dropout": 0.3,
+  "target_mode": "residual",
+  "loss": "huber",
+  "huber_delta": 0.5,
+  "batch_size": 32,
+  "lr": 0.003,
+  "weight_decay": 0.0001
+}

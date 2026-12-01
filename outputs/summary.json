@@ -1,0 +1,80 @@
+{
+  "device": "cpu",
+  "positions": [
+    "WR",
+    "TE",
+    "RB"
+  ],
+  "train_config": {
+    "d_model": 64,
+    "nhead": 4,
+    "num_layers": 2,
+    "dim_feedforward": 128,
+    "dropout": 0.1,
+    "target_mode": "residual",
+    "loss": "huber",
+    "huber_delta": 1.0,
+    "batch_size": 32,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "warmup_epochs": 5,
+    "min_lr_ratio": 0.05,
+    "grad_clip": 1.0,
+    "epochs": 100,
+    "patience": 15,
+    "early_stop_metric": "mae",
+    "seed": 42,
+    "n_seeds": 5,
+    "refit": true
+  },
+  "n_sequences": {
+    "train": {
+      "WR": 1420,
+      "RB": 1196,
+      "TE": 824
+    },
+    "val": {
+      "WR": 292,
+      "RB": 215,
+      "TE": 174
+    },
+    "test": {
+      "WR": 334,
+      "RB": 225,
+      "TE": 189
+    }
+  },
+  "val_best_epochs": [
+    7,
+    16,
+    11,
+    18,
+    10
+  ],
+  "refit_epochs": 11,
+  "fantasypros_coverage": {
+    "WR": 0.868,
+    "TE": 0.947,
+    "RB": 0.924
+  },
+  "test_mae_vs_fantasypros": {
+    "WR": {
+      "Transformer": 36.119,
+      "FantasyPros": 32.174,
+      "3-Season Average": 43.117,
+      "Previous Season": 40.278
+    },
+    "TE": {
+      "Transformer": 23.104,
+      "FantasyPros": 20.385,
+      "3-Season Average": 25.885,
+      "Previous Season": 25.421
+    },
+    "RB": {
+      "Transformer": 39.2,
+      "FantasyPros": 30.494,
+      "3-Season Average": 45.334,
+      "Previous Season": 44.578
+    }
+  }
+}

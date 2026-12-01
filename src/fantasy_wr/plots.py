@@ -1,4 +1,4 @@
-"""Static figures saved to the output directory."""
+"""Static figures saved to the output directory. """
 
 from __future__ import annotations
 
