@@ -16,6 +16,7 @@ projections**, an industry-standard expert consensus.
 │   └── fantasypros_projections_2022_2024.csv  # FantasyPros preseason projections (baseline)
 ├── notebooks/
 │   └── FinalProject.ipynb                     # original exploratory Colab notebook (reference only)
+|   └── FantasyPros_API_Scraping.ipynb         # notebook used to scrape for FantasyPros projection data to compare our model results against
 ├── src/fantasy_wr/
 │   ├── config.py        # paths, feature list, chronological splits, TrainConfig defaults
 │   ├── data.py          # 3-season sliding windows (WR/TE/RB), splits, scaling, DataLoaders
